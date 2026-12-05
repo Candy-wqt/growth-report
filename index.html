@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不后悔 · 发展轨迹研究报告</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root{
+    --bg:#F2F4F7; --card:#FFFFFF; --ink:#151A21; --sub:#5C6673; --faint:#8B94A0;
+    --line:#DCE1E8; --deep:#16283F; --deep2:#1B314C; --blue:#1F4E79; --accent:#D4482B;
+    --teal:#11735E; --amber:#C67C1A;
+    --tblue:#EBF0F6; --tred:#FBECE8; --tgreen:#E9F4F0; --tamber:#F9F1E4;
+    --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+    --sans:"Inter","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    --num:"Georgia","Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:14px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:50;transition:width .1s linear}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);
+    box-shadow:0 1px 8px rgba(22,40,63,.04)}
+  .topbar-in{max-width:1080px;margin:0 auto;padding:0 32px;height:48px;display:flex;align-items:center;gap:22px}
+  .brand{font-family:var(--serif);font-size:14px;font-weight:600;white-space:nowrap;letter-spacing:.02em}
+  .brand span{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--faint);margin-left:8px;letter-spacing:0}
+  .navlinks{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;flex:1}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{font-size:12px;color:var(--sub);text-decoration:none;padding:5px 0;
+    border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  .navlinks a:hover,.navlinks a.active{color:var(--accent);border-bottom-color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px 90px}
+
+  .hero{padding:52px 0 34px}
+  .cover{background:var(--deep);color:#fff;border-radius:3px;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:330px}
+  .cover-l{padding:44px 48px 38px;display:flex;flex-direction:column}
+  .cover-r{position:relative;background:var(--deep2);border-left:1px solid rgba(255,255,255,.1);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+  .cover-r:after{content:"";position:absolute;inset:20px;border:1px solid rgba(255,255,255,.14)}
+  .cover-r svg{width:100%;max-width:230px;height:auto;position:relative;z-index:1}
+  .cover-numlabel{margin-top:14px;font-size:10px;letter-spacing:.22em;color:#9FB3CA;text-align:center;line-height:1.9;position:relative;z-index:1}
+  .cover-kicker{font-size:11px;letter-spacing:.2em;color:#9FB3CA;margin-bottom:22px}
+  .cover h1{font-family:var(--serif);font-size:48px;line-height:1.2;font-weight:600;margin:0;letter-spacing:.01em}
+  .cover h1 em{font-style:normal;color:#F08A6B}
+  .cover-sub{font-size:15px;color:#C7D3E0;margin:18px 0 0}
+  .cover-rule{width:46px;height:3px;background:var(--accent);margin:28px 0 20px}
+  .cover-meta{font-size:12px;color:#A9BCD0;line-height:1.9}
+  .cover-foot{margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;gap:22px;flex-wrap:wrap;font-size:11px;color:#8FA5BD;letter-spacing:.04em}
+  .scrollcue{margin-top:18px;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:10px}
+  .scrollcue i{display:block;width:1px;height:26px;background:var(--line);position:relative;overflow:hidden}
+  .scrollcue i:after{content:"";position:absolute;left:0;top:-12px;width:1px;height:12px;background:var(--accent);animation:drop 2s infinite}
+  @keyframes drop{to{top:26px}}
+
+  section{padding-top:48px;margin-bottom:8px}
+  h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 22px;padding-bottom:12px;
+    border-bottom:2px solid var(--ink);display:flex;align-items:baseline;gap:12px}
+  h2 .num{font-family:var(--num);font-style:italic;font-size:17px;color:var(--accent);
+    letter-spacing:.02em;font-weight:400;flex:none}
+  h3{font-family:var(--serif);font-weight:600;margin:0}
+
+  .abstract{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:3px;padding:22px 26px;box-shadow:0 2px 12px rgba(22,40,63,.035)}
+  .abstract b{font-family:var(--serif);font-size:16px;color:var(--accent)}
+  .abstract p{margin:10px 0 0;color:#303943}
+  .kw{font-size:12px;color:var(--sub);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .intro p{margin:0 0 14px;color:#303943}
+  .intro p:first-child:first-letter{font-family:var(--serif);font-size:34px;float:left;line-height:1;
+    padding:4px 8px 0 0;color:var(--accent)}
+
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);
+    border-radius:3px;padding:20px 22px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(22,40,63,.08)}
+  .card:nth-child(1){--c:var(--blue)} .card:nth-child(2){--c:var(--teal)}
+  .card:nth-child(3){--c:var(--amber)} .card:nth-child(4){--c:var(--accent)}
+  .card .idx{position:absolute;right:16px;top:10px;font-family:var(--num);font-style:italic;
+    font-size:38px;color:#EDF0F4;line-height:1;pointer-events:none}
+  .card h3{font-size:15px;margin-bottom:12px;position:relative}
+  .tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:2px;margin-right:8px;
+    letter-spacing:.06em;font-family:var(--sans)}
+  .tag.b{background:var(--tblue);color:var(--blue)} .tag.t{background:var(--tgreen);color:var(--teal)}
+  .tag.a{background:var(--tamber);color:var(--amber)} .tag.c{background:var(--tred);color:var(--accent)}
+  .card ul{margin:8px 0 0;padding-left:18px;color:#303943}
+  .card li{margin:6px 0}
+
+  .storygrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:26px;align-items:start}
+  .storyviz{position:sticky;top:66px}
+  .chartbox{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px 20px;
+    box-shadow:0 3px 16px rgba(22,40,63,.05)}
+  .charthead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .charthead b{font-family:var(--serif);font-size:15px;font-weight:600}
+  .charthead span{font-size:11px;color:var(--accent);font-weight:600}
+  .controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  button{font:inherit;font-size:12px;padding:5px 11px;border:1px solid var(--line);border-radius:3px;
+    background:#fff;color:var(--sub);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  button:hover{border-color:var(--blue);color:var(--blue)}
+  button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+  .chartwrap{position:relative;width:100%;height:238px}
+  #chartFallback{font-size:11px;color:var(--sub);padding:8px 0}
+
+  .console{margin-top:12px;background:var(--deep);border-radius:3px;padding:15px 16px 14px;color:#E6EDF4}
+  .console-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:11px}
+  .console-head b{font-family:var(--serif);font-size:14px;color:#fff;font-weight:600}
+  .console-head span{font-size:10px;color:#9FB3CA;letter-spacing:.04em}
+  .factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .factor{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);border-radius:3px;
+    padding:8px 10px;font-size:11px;color:#B9C8D8;transition:background .18s,border-color .18s,color .18s;user-select:none}
+  .factor:hover{background:rgba(255,255,255,.09)}
+  .factor.on{background:rgba(240,138,107,.14);border-color:#F08A6B;color:#fff}
+  .factor input{position:absolute;opacity:0;width:0;height:0}
+  .sw{width:28px;height:15px;border-radius:8px;background:#40546D;position:relative;flex:none;transition:background .18s}
+  .sw:after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#AFBDD0;transition:transform .18s,background .18s}
+  .factor.on .sw{background:var(--accent)}
+  .factor.on .sw:after{transform:translateX(13px);background:#fff}
+  .console-out{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.13);
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .console-out div span{display:block;font-size:9px;color:#8FA5BD;white-space:nowrap}
+  .console-out div strong{font-family:var(--num);font-style:italic;font-size:18px;color:#F08A6B;font-weight:400;white-space:nowrap}
+  .console-out div em{font-style:normal;font-size:11px;color:#E6EDF4;font-family:var(--sans);font-weight:500}
+  .console-foot{margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .console-foot button{background:transparent;border-color:rgba(255,255,255,.22);color:#B9C8D8;font-size:10px;padding:3px 9px}
+  .console-foot button:hover{border-color:#F08A6B;color:#F08A6B}
+  .console-foot span{font-size:10px;color:#8FA5BD}
+
+  .storytext{padding-bottom:20px}
+  .storycard{min-height:270px;display:flex;flex-direction:column;justify-content:center;
+    border-left:2px solid var(--line);padding:6px 0 6px 20px;margin-bottom:84px;
+    opacity:.38;transition:opacity .35s,border-color .35s,background .35s;cursor:pointer}
+  .storycard.active{opacity:1;border-left-color:var(--accent);background:linear-gradient(90deg,rgba(212,72,43,.045),transparent 70%)}
+  .storycard .n{font-family:var(--num);font-style:italic;font-size:12px;color:var(--accent);letter-spacing:.05em}
+  .storycard h3{font-size:19px;margin:8px 0 11px}
+  .storycard p{font-size:13px;color:#303943;margin:0 0 14px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips span{font-size:11px;padding:3px 9px;border-radius:2px;background:#EEF0F3;color:#5C6673}
+  .chips span.p{background:var(--tgreen);color:var(--teal)} .chips span.r{background:var(--tred);color:var(--accent)}
+  .storyend{border-left:2px solid var(--teal);padding-left:18px;font-size:13px;color:var(--sub)}
+  .storyend a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+  .jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .caption{font-size:11px;color:var(--faint);margin-top:12px;line-height:1.75}
+
+  .stepper{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;align-items:start}
+  .steps{display:flex;flex-direction:column;gap:6px;position:sticky;top:66px}
+  .step{text-align:left;background:transparent;border:1px solid transparent;border-left:3px solid var(--line);
+    border-radius:0 3px 3px 0;padding:11px 13px;color:var(--sub);line-height:1.5}
+  .step b{display:block;font-family:var(--serif);font-size:14px;color:var(--ink);font-weight:600;margin-bottom:2px}
+  .step.active{background:var(--deep);border-color:var(--deep);border-left-color:var(--accent);color:#B9C8D8}
+  .step.active b{color:#fff}
+  .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:22px 24px;
+    box-shadow:0 3px 16px rgba(22,40,63,.04)}
+  .panel.active{display:block;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel h3{font-size:18px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+  .detail p{font-size:13px;color:#303943;margin:0}
+  .detail strong{display:block;font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-bottom:5px}
+  .narrative{background:var(--tamber);border-left:3px solid var(--amber);padding:14px 17px;margin:0 0 18px;
+    font-family:var(--serif);font-size:14px;line-height:1.95;color:#4A3A20;border-radius:0 3px 3px 0}
+  .panelnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .panelnav span{font-family:var(--num);font-style:italic;font-size:12px;color:var(--faint)}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;font-size:13px}
+  th{background:var(--deep);text-align:left;font-weight:600;color:#E4EAF0;font-size:12px;padding:12px 14px;letter-spacing:.03em}
+  td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#303943}
+  tr:last-child td{border-bottom:none}
+  tbody tr{transition:background .15s}
+  tbody tr:nth-child(even){background:#FAFBFC}
+  tbody tr:hover{background:var(--tblue)}
+  td:first-child{font-family:var(--serif);font-weight:600;color:var(--deep);white-space:nowrap}
+  .evid{font-size:11px;padding:3px 8px;border-radius:2px;white-space:nowrap;font-weight:600}
+  .evid.hi{background:var(--tgreen);color:var(--teal)}.evid.mid{background:var(--tamber);color:var(--amber)}.evid.low{background:var(--tred);color:var(--accent)}
+
+  .closing{background:var(--deep);color:#D7E1EA;border-radius:3px;padding:34px 40px;position:relative;overflow:hidden}
+  .closing:before{content:"“";position:absolute;left:14px;top:-24px;font-family:var(--num);font-size:120px;color:rgba(255,255,255,.06)}
+  .closing>span{display:block;position:relative;font-size:11px;color:#9FB3CA;letter-spacing:.18em;margin-bottom:22px}
+  .cline{font-family:var(--serif);font-size:16px;line-height:2;margin:0 0 9px;opacity:0;transform:translateY(12px);
+    transition:opacity .6s ease,transform .6s ease;position:relative}
+  .cline.show{opacity:1;transform:none}
+  .cline.last{margin-top:24px;font-size:21px;line-height:1.85;color:#fff;border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
+
+  .refs{font-size:12px;color:var(--sub);padding-left:22px;margin:0}
+  .refs li{margin:9px 0;padding-left:4px}
+  .refs li::marker{color:var(--accent);font-family:var(--num);font-style:italic}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  #toTop{position:fixed;right:22px;bottom:22px;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s;
+    border:1px solid var(--line);background:var(--deep);border-radius:2px;padding:8px 14px;font-size:11px;color:#E8EEF4;cursor:pointer}
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  @media(max-width:800px){
+    .storygrid{grid-template-columns:1fr}.storyviz{position:static}
+    .storycard{min-height:0;margin-bottom:40px;opacity:1}
+    .cover{grid-template-columns:1fr}.cover-r{display:none}
+  }
+  @media(max-width:700px){
+    .wrap{padding:0 18px 60px}.topbar-in{padding:0 18px;gap:10px}.brand span{display:none}
+    .cover-l{padding:32px 26px}.cover h1{font-size:34px}
+    .cards,.detail,.stats,.factors{grid-template-columns:1fr}
+    .stepper{grid-template-columns:1fr}.steps{position:static;flex-direction:row;overflow-x:auto}
+    .step{min-width:112px;border-left:3px solid var(--line);border-radius:3px}
+    table{font-size:12px}th,td{padding:9px 10px}
+    .console-out{grid-template-columns:1fr 1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.cline{opacity:1;transform:none}}
+  @media print{
+    body{background:#fff;font-size:12px}
+    #progress,.topbar,.jump,.scrollcue,#toTop{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .reveal,.cline{opacity:1!important;transform:none!important}
+    .panel{display:block!important;border:1px solid #ddd;margin-bottom:12px;page-break-inside:avoid}
+    .steps{display:none}
+    section{margin-bottom:22px;padding-top:18px}
+    .cover,.closing,.console{background:#16283F!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    h1{font-size:30px}
+    .chartbox{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">不后悔 <span>发展心理学</span></div>
+  <nav class="navlinks">
+    <a href="#intro">引言</a><a href="#profile">档案</a><a href="#traj">轨迹</a>
+    <a href="#nodes">五个节点</a><a href="#plan">如果重来</a><a href="#closing">结语</a><a href="#refs">参考文献</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+<section id="hero" class="hero">
+  <div class="cover">
+    <div class="cover-l">
+      <div class="cover-kicker">DEVELOPMENTAL PSYCHOLOGY · MIDTERM PROJECT</div>
+      <h1>不<em>后悔</em>。</h1>
+      <p class="cover-sub">一份写给自己的成长报告</p>
+      <div class="cover-rule"></div>
+      <div class="cover-meta">万倩彤　15620321006<br>大二，机器人工程专业，辅修发展心理学</div>
+    </div>
+    <div class="cover-r">
+      <svg viewBox="0 0 240 180" fill="none" aria-hidden="true">
+        <path d="M18 150 C55 140 68 118 96 120 C124 122 132 92 156 84 C180 76 192 48 226 30" stroke="#40546D" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <path d="M18 150 C55 140 68 118 96 120 C124 122 132 92 156 84 C180 76 192 48 226 30" stroke="#F08A6B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000">
+          <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="2.4s" fill="freeze"/>
+        </path>
+        <circle cx="96" cy="120" r="4" fill="#F08A6B"/><circle cx="156" cy="84" r="4" fill="#F08A6B"/><circle cx="226" cy="30" r="5" fill="#F08A6B"/>
+        <line x1="18" y1="162" x2="226" y2="162" stroke="#40546D" stroke-width="1"/>
+        <text x="18" y="176" fill="#7E93AB" font-size="9" font-family="Georgia, serif" font-style="italic">0</text>
+        <text x="216" y="176" fill="#7E93AB" font-size="9" font-family="Georgia, serif" font-style="italic">now</text>
+      </svg>
+      <div class="cover-numlabel">一条自己选的路<br>STILL GOING</div>
+    </div>
+  </div>
+  <div class="scrollcue"><i></i>向下滚动，故事会带着轨迹走</div>
+</section>
+
+<section id="abstract">
+  <div class="abstract">
+    <b>摘要</b>
+    <p>本报告以本人自童年至大二阶段的发展历程为研究对象，运用发展心理学的基本理论，对一条真实的成长轨迹进行回溯性描述与分析，并在此基础上建构一条理想轨迹作为对照。研究所依据的材料包括本人回忆、家人转述以及对当下状态的观察，因缺乏同期记录可供核对，本报告的性质是对个人成长的系统梳理，而非具有推论效力的实证研究。分析围绕五个节点展开：童年期的照料结构与气质底色、专业分流中的自主决策、大一阶段通过网站设计获得的效能体验、实验指导缺位情境下的挫败经验，以及成年初显期在自由诉求与稳定期待之间的张力。每一节点均对风险因素与保护因素进行编码，并在"如果重来"的假设框架下讨论可能的介入路径。报告认为，理论有助于整理经验，但不能替代证据；相关关系不等于因果关系，个人叙事亦不足以构成发展规律。</p>
+    <div class="kw">关键词：成长轨迹　自主选择　自我效能　同伴支持　成年初显期　心理韧性</div>
+  </div>
+</section>
+
+<section id="intro">
+  <h2><span class="num">01</span>引言与材料说明</h2>
+  <div class="intro">
+    <p>发展心理学讨论的是普遍的发展顺序与阶段，但一个人真正经历的发展，总是具体的、不规则的，并且带着偶然性。这份报告想做的，是把一般规律放回一个具体的人身上，看看哪些解释确实对得上，哪些只是事后贴上去的标签。这也是我把"真实的自己"与"理想中的自己"两条线并置的原因：如果只写现实，报告容易变成对过去的辩解；如果只写理想，它又会变成一份愿望清单。把两者放在一起，才能看清我究竟希望改变什么。</p>
+    <p>材料方面，本报告采用回溯性的个案整理。所有事件来自本人记忆、家人偶尔提起的片段，以及我对目前状态的观察；没有访谈记录、日记或量表数据可供核对，事件只能按大致阶段排列。这份报告不把这种不确定隐藏起来——它本来就是材料的一部分。我几乎都是自己拍板做决定，也很少后悔：与其说这是性格，不如说是我理解自己的方式。</p>
+  </div>
+</section>
+
+<section id="profile">
+  <h2><span class="num">图 1</span>我的四层档案</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="idx">01</div>
+      <h3><span class="tag b">经历</span>发生过的事</h3>
+      <ul>
+        <li>童年主要由母亲独自照料，父亲在场很少；这段日子安静，没有戏剧性</li>
+        <li>专业分流进入机器人工程：是新专业，也是新兴产业，想试一试</li>
+        <li>大一经老师介绍帮人做网站，赚到第一桶金；后来被引荐给更多人，从领工资变成卖版权，版权卖到六位数</li>
+        <li>从那时起不再拿生活费，还帮家里还了贷款</li>
+        <li>去年导师刚毕业、指导很少，要求让我吃力，实验数据一直不好</li>
+        <li>辅修发展心理学：想弄懂父亲那些行为在心理学里怎么解释</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="idx">02</div>
+      <h3><span class="tag t">关系</span>我身处的系统</h3>
+      <ul>
+        <li>微系统：母亲、各个阶段的朋友、介绍我做网站的老师、后来的导师</li>
+        <li>中系统：家里的紧张与父亲的行为；朋友这条线几乎没被牵动</li>
+        <li>外系统：专业分流制度、导师的带教经验、网站与版权这笔意外的工作</li>
+        <li>宏系统："新兴产业"的叙事、朋友圈里的发展速度比较</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="idx">03</div>
+      <h3><span class="tag a">阶段</span>发展心理学的位置</h3>
+      <ul>
+        <li>婴幼儿期：主要照料者是否稳定在场</li>
+        <li>学龄期：同伴开始分担支持功能；喜欢观察人</li>
+        <li>青春期：自我意识、对他人内心活动的兴趣</li>
+        <li>成年初显期：自己拍板、探索、渴望稳定又喜欢自由</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="idx">04</div>
+      <h3><span class="tag c">关于</span>我的一些底色</h3>
+      <ul>
+        <li>父亲患病后家庭气氛发生明显变化；具体诊断不在本文叙述范围之内</li>
+        <li>朋友以"卡皮巴拉"形容我的情绪稳定性，我自认神经较为粗线条、敏感性偏低</li>
+        <li>偏好悬疑题材、自然景观以及驾驶与骑行带来的自由体验</li>
+        <li>重要选择基本由自己作出，且很少产生后悔情绪</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="traj">
+  <h2><span class="num">图 2</span>滚动阅读：轨迹随故事移动</h2>
+  <div class="storygrid">
+    <div class="storyviz">
+      <div class="chartbox">
+        <div class="charthead"><b>真实 / 理想 / 风险</b><span id="storyLabel">当前：真实轨迹</span></div>
+        <div class="controls">
+          <button id="btnRisk" class="on">风险负荷</button>
+          <button id="btnRef" class="on">辅助线</button>
+          <button id="btnReset">回到真实</button>
+        </div>
+        <div class="chartwrap"><canvas id="trajChart" role="img" aria-label="真实心理韧性、理想心理韧性与风险负荷三条轨迹对比图">真实与理想心理韧性、风险负荷三条轨迹。</canvas></div>
+        <div id="chartFallback" hidden>图表库未能加载，可继续阅读右侧文字与后续节点分析。</div>
+
+        <div class="console">
+          <div class="console-head"><b>保护因素控制台</b><span>点击开关，看轨迹怎么变</span></div>
+          <div class="factors" id="factors"></div>
+          <div class="console-out">
+            <div><span>18岁后的相对水平</span><strong id="cLevel">58</strong></div>
+            <div><span>已激活因素</span><strong id="cCount">0 / 6</strong></div>
+            <div><span>贡献最大的一项</span><em id="cBest">—</em></div>
+          </div>
+          <div class="console-foot">
+            <span id="cHint">关掉全部开关，就是我实际走过的轨迹。</span>
+            <button id="btnFollow" class="on">跟随故事</button>
+          </div>
+        </div>
+
+        <div class="jump">
+          <span style="font-size:11px;color:#8B94A0;align-self:center">跳到：</span>
+          <button data-goto="0">童年</button><button data-goto="2">第一桶金</button><button data-goto="4">现在</button>
+        </div>
+        <p class="caption">数值为叙述示意，不是量表分数。可点击曲线上的圆点跳到对应节点。</p>
+      </div>
+    </div>
+    <div class="storytext">
+      <div class="storycard active" data-step="0">
+        <span class="n">01 · 底色</span>
+        <h3>安静长大的那几年</h3>
+        <p>童年阶段的日常照料几乎全部由母亲承担，父亲长期缺席。这种安排并未留下显著的事件性记忆，却构成了我情绪稳定、感受性较低的气质底色。</p>
+        <div class="chips"><span class="p">保护：稳定照料</span><span class="p">保护：气质平稳</span><span class="r">风险：父亲缺席</span></div>
+      </div>
+      <div class="storycard" data-step="1">
+        <span class="n">02 · 自己拍板</span>
+        <h3>专业分流，我去试了新的</h3>
+        <p>专业分流时选择机器人工程，主要基于其新兴产业属性与新专业的可探索性。这一决定更多依赖直觉而非系统比较，却是我首次明确意识到道路可以由自己选定。</p>
+        <div class="chips"><span class="p">保护：自主选择</span><span class="r">风险：信息有限</span></div>
+      </div>
+      <div class="storycard" data-step="2">
+        <span class="n">03 · 被证明有用</span>
+        <h3>第一桶金，和卖到六位数的版权</h3>
+        <p>大一时经老师介绍从事网站设计，获得第一笔收入；因成果获得认可而被多次引荐，工作内容由按次取酬转为版权转让，交易额达六位数。自此不再依赖家庭生活费，并参与偿还家庭贷款，"有用"成为可验证的现实经验。</p>
+        <div class="chips"><span class="p">保护：能力被看见</span><span class="p">保护：有人引荐</span><span class="r">风险：机会来得偶然</span></div>
+      </div>
+      <div class="storycard" data-step="3">
+        <span class="n">04 · 被卡住的这一年</span>
+        <h3>实验数据一直不好</h3>
+        <p>去年带教导师同为应届毕业生，指导经验有限；其要求明显超出我当时可独立完成的水平，且缺乏具体指导，实验数据长期停滞。这一挫败与此前能力被迅速确认的经历时间间隔很短，反差格外突出。</p>
+        <div class="chips"><span class="r">风险：指导缺位</span><span class="r">风险：反馈模糊</span><span class="p">保护：朋友接住</span></div>
+      </div>
+      <div class="storycard" data-step="4">
+        <span class="n">05 · 现在</span>
+        <h3>喜欢自由，也想要稳定</h3>
+        <p>悬疑题材、自然风光与驾驶骑行构成了我对自由的稳定体验；但更根本的期待是生活的平稳。大二阶段，关于亲密关系与未来方向仍缺乏明确答案，理想与现实的落差、社交媒体中的上行比较，是焦虑的主要来源。</p>
+        <div class="chips"><span class="p">保护：朋友与兴趣</span><span class="p">保护：不后悔</span><span class="r">风险：上行比较</span></div>
+      </div>
+      <div class="storyend">五个节点的完整书面分析与介入假设在下一节 → <a href="#nodes">查看详细编码</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="nodes">
+  <h2><span class="num">图 3</span>五个节点：风险、保护与解释</h2>
+  <div class="stepper">
+    <div class="steps" role="tablist">
+      <button class="step active" data-i="0" role="tab"><b>童年</b>安静的底色</button>
+      <button class="step" data-i="1" role="tab"><b>专业分流</b>第一次自己拍板</button>
+      <button class="step" data-i="2" role="tab"><b>大一</b>第一桶金与被证明有用</button>
+      <button class="step" data-i="3" role="tab"><b>去年</b>实验卡住了</button>
+      <button class="step" data-i="4" role="tab"><b>现在</b>自由与稳定之间</button>
+    </div>
+    <div>
+      <div class="panel active" data-i="0">
+        <h3>童年 · 安静的底色</h3>
+        <p class="narrative">童年阶段，我主要由母亲独自照料。父亲因工作原因长期缺席，家庭中的日常事务——接送、饮食、就医陪护及各类琐事——几乎全部由母亲承担，且不存在可以替换的支持者。这种安排持续了相当长的时间，在我的记忆中并未形成显著的事件性画面，而是呈现为一种高度重复的日常结构。也正是在这种结构中，我逐渐形成了情绪反应平稳、感受性较低的个性特征；朋友后来以"卡皮巴拉"形容这一点，我认为是贴切的。</p>
+        <div class="detail">
+          <p><strong>理论编码</strong>依恋理论认为，主要照料者能否稳定、敏感地回应，直接影响儿童是否形成安全基地。气质研究（托马斯与切斯）则提示，"情绪反应平稳、适应较慢但一致性高"本身就是一种个体特征，它会影响同样的家庭环境落在孩子身上的方式。</p>
+          <p><strong>风险因素</strong>单一照料者长期高负荷；父亲在场率低，使我缺少与另一种关系模式相处的机会。</p>
+          <p><strong>保护因素</strong>母亲持续在场，回应稳定；加上我本身情绪起伏小，不容易被日常里的紧张卷走。这两样叠在一起，是我后来能稳稳往前走的底色。</p>
+          <p><strong>解读与限度</strong>正因为母亲的付出是日常，它的影响反而不容易被看见。"卡皮巴拉"式的稳定是我和朋友的玩笑说法，不是心理测量；把它写成保护因素，是事后解释，不是被证明的因果。</p>
+          <p><strong>理想轨迹的假设</strong>如果那时父亲在场更稳定，母亲不必一个人扛，我或许会更早习惯把依赖分散到不同的人身上。</p>
+        </div>
+        <div class="panelnav"><span>1 / 5</span><button data-next="1">下一个节点 →</button></div>
+      </div>
+      <div class="panel" data-i="1">
+        <h3>专业分流 · 第一次自己拍板</h3>
+        <p class="narrative">专业分流之际，我选择了机器人工程。作出这一判断主要基于两点：其一，该领域属于新兴产业，具备可预期的发展空间；其二，作为新设专业，它尚缺乏成熟的经验范式，而这一点反而构成了吸引力。这次决策并非经过系统的信息搜集与比较，更多地依赖直觉——我倾向于进入一个仍在形成中的领域，并观察自身能否随之发展。</p>
+        <div class="detail">
+          <p><strong>理论编码</strong>埃里克森的同一性对角色混乱：成年初显期的选择不只是选专业，也是在回答"我是谁"。自我决定理论强调自主性——自己拍板这件事本身，就比选了什么更能支持动机。</p>
+          <p><strong>风险因素</strong>新专业缺少可参考的样本；选择时掌握的信息有限；"新兴产业"的吸引力里有一部分是不确定。</p>
+          <p><strong>保护因素</strong>选择由我自己作出；我很少回头怀疑它。这种"不后悔"后来成了我处理压力的一种稳定方式。</p>
+          <p><strong>解读与限度</strong>把"不后悔"当成保护因素，有个前提：它确实让我少消耗在反刍上，但也可能让我少了一次认真复盘的机会。它是否一直有利，我没有证据。</p>
+          <p><strong>理想轨迹的假设</strong>如果在选择前能接触到更多真实的在校生和毕业生，同样的决定也许会做得更从容，而不是靠直觉。</p>
+        </div>
+        <div class="panelnav"><button data-next="0">← 上一个节点</button><button data-next="2">下一个节点 →</button></div>
+      </div>
+      <div class="panel" data-i="2">
+        <h3>大一 · 第一桶金与被证明有用</h3>
+        <p class="narrative">大一期间，一位老师向我介绍了网站设计的工作机会，这成为我获得的第一笔收入。此后，由于客户对成果的认可，我被引荐给更多委托方，工作性质也从按次领取报酬逐步转向版权转让，相关交易额达到六位数。自此我不再依赖家庭提供生活费，并参与了家庭贷款的偿还。正是在这一阶段，我第一次形成了明确的自我效能感——"有用"不再是一种抽象评价，而是具有可验证结果的现实经验。</p>
+        <div class="detail">
+          <p><strong>理论编码</strong>班杜拉的自我效能感：真实的成功经验是最有力的效能来源，"我做到了"比任何鼓励都管用。维果茨基的最近发展区也在这里：介绍我的老师、引荐我的客户，都是临时的"脚手架"，把我送到了自己还够不到的位置。</p>
+          <p><strong>风险因素</strong>机会来得偶然，缺少可复制的路径；收入与认可高度绑定在少数几个人身上。</p>
+          <p><strong>保护因素</strong>能力被真实地看见；有人愿意引荐；赚到的钱变成了家里的实际减轻——"有用"不是一句评价，是看得见的结果。</p>
+          <p><strong>解读与限度</strong>这是整份报告里我最确定的一段：它不是回忆里的感觉，有转账、有版权、有还掉的贷款。但一次成功不能证明能力稳定，它只能说明在那个具体的情境里，我确实做成了。</p>
+          <p><strong>理想轨迹的假设</strong>如果这种"被看见"的机会能更早、更有结构地出现，我也许不必等到大一才第一次确认自己有用。</p>
+        </div>
+        <div class="panelnav"><button data-next="1">← 上一个节点</button><button data-next="3">下一个节点 →</button></div>
+      </div>
+      <div class="panel" data-i="3">
+        <h3>去年 · 实验卡住了</h3>
+        <p class="narrative">上一学年，指导我的导师同为刚毕业的新手教师，在学生指导方面经验有限。其提出的要求明显超出我当时可独立完成的水平，且未提供相应的具体指导，导致实验数据长期未能取得进展。这一阶段产生的挫败感尤为强烈，原因在于它与前一阶段的成功经验时间间隔很短：从版权交易达到六位数到实验工作全面受阻，两种截然不同的效能体验几乎接连发生，其反差构成了该节点最显著的心理特征。</p>
+        <div class="detail">
+          <p><strong>理论编码</strong>维果茨基的最近发展区：任务明显超出当前水平，而脚手架缺位时，挑战会变成纯粹的挫败。成就目标理论也解释得通：当评价标准模糊、只有"做得不好"的反馈时，人容易从"我要学会"转向"我不行"。</p>
+          <p><strong>风险因素</strong>导师带教经验不足；要求与指导不匹配；实验数据长期没有正反馈。</p>
+          <p><strong>保护因素</strong>朋友在这段时间来关心我，问有没有能帮上忙的；很累的时候，朋友来接我下班或下课，我就觉得很幸福。加上我本来情绪就稳，没有被彻底卷走。</p>
+          <p><strong>解读与限度</strong>我不想把问题全算在导师头上，他也在学怎么当老师。这里要说的是一种结构上的错配：要求和指导不在同一边。它和我之前那段成功经验之间的反差，是我自己感受到的，不是客观测量。</p>
+          <p><strong>理想轨迹的假设</strong>如果那时有人把大目标拆成清晰的阶段，每周给一次具体的反馈，同样的实验大概不会把我卡这么久。</p>
+        </div>
+        <div class="panelnav"><button data-next="2">← 上一个节点</button><button data-next="4">下一个节点 →</button></div>
+      </div>
+      <div class="panel" data-i="4">
+        <h3>现在 · 自由与稳定之间</h3>
+        <p class="narrative">入学之前，我便有意将心理学作为第二专业修读；辅修机会出现时，我随即申请加入。这一决定有两个来源：其一，父亲患有精神心理方面的疾病，我希望理解心理学如何解释其行为；其二，我自幼便习惯观察他人，对解析内心活动抱有持续兴趣，因而希望获得系统训练。目前我处于大二阶段，关于亲密关系与未来方向仍缺乏明确答案。对未来的想象与现实之间的落差，以及社交媒体中的上行比较，构成焦虑的主要来源。与此同时，悬疑题材的影视作品、自然景观的游览以及驾驶与骑行，构成了我对自由的稳定体验。与这些偏好并存的，是对平稳生活的明确期待——希望本学年的学业、实验与项目均能顺利推进。</p>
+        <div class="detail">
+          <p><strong>理论编码</strong>成年初显期（Arnett）：探索、不稳定、自我聚焦，是这一阶段的常态。埃里克森的同一性对角色混乱与社会比较中的上行比较，能解释此刻的摇摆；而"喜欢观察人"这条线索，可以把辅修心理学看成自我同一性建构的一部分。</p>
+          <p><strong>风险因素</strong>理想与现实的落差；上行比较带来的自我评价波动；实验挫败尚未消化。</p>
+          <p><strong>保护因素</strong>朋友：做实验或工作到很晚时会来关心我，问有没有能帮上忙的；累了来接我下班或下课，我就觉得很幸福。有时候跟家里吵完，朋友出现对我来说像一种救赎——其实不用说什么，他们在，我就安心。还有兴趣带来的自由感，以及我很少后悔、总是感谢当时那个自己的习惯。</p>
+          <p><strong>解读与限度</strong>"他们在，我就安心"这句我说不出更具体的例子，但它是我最确定的感受。迷茫在这个阶段并不少见，但"这是常态"并不能抵消它此刻的重量。这一节点仍在进行中，任何判断都只能是暂时的。</p>
+          <p><strong>理想轨迹的假设</strong>如果我把比较的对象从朋友圈换成一个个具体的小目标，同样的能力也许会被用在不同地方；如果心理学能早一点成为我理解自己的语言，我也许不必靠猜来处理家里的事。</p>
+        </div>
+        <div class="panelnav"><button data-next="3">← 上一个节点</button><span>5 / 5</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2><span class="num">表 1</span>如果重来，或从现在开始</h2>
+  <table>
+    <thead><tr><th style="width:16%">阶段</th><th style="width:23%">介入点</th><th style="width:37%">可以做的事</th><th style="width:24%">可能的变化</th></tr></thead>
+    <tbody>
+      <tr><td>童年</td><td>父亲在场率低</td><td>保持至少一位照料者稳定、可预期；让依赖有第二个落点</td><td>不必把重量都放在一个人身上</td></tr>
+      <tr><td>专业分流</td><td>信息有限</td><td>在重大选择前接触真实的在校生与毕业生，而不只看专业名称</td><td>选择更从容，不完全靠直觉</td></tr>
+      <tr><td>大一</td><td>机会来得偶然</td><td>更早提供可展示、可反馈的真实任务；把引荐变成可持续的网络</td><td>效能感更早建立，也更稳</td></tr>
+      <tr><td>去年</td><td>要求与指导不匹配</td><td>把大目标拆成阶段任务；每周一次具体的反馈</td><td>挫败感下降，实验重新往前走</td></tr>
+      <tr><td>现在</td><td>上行比较焦虑</td><td>把比较对象换成具体目标；保留朋友、驾驶与骑行这些能带来自由感的出口</td><td>注意力回到自己身上</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="closing">
+  <h2>结语 · 给理想中的自己</h2>
+  <div class="closing" id="closingCard">
+    <span>TO MY FUTURE SELF</span>
+    <p class="cline">我很少后悔，因为几乎所有决定都由自己作出。</p>
+    <p class="cline">是过去那些选择，构成了此刻的我。</p>
+    <p class="cline">因此我不归因于运气，而感谢当时作出选择的自己。</p>
+    <p class="cline">我不美化任何一条未曾走过的道路。</p>
+    <p class="cline">实验与工作延至深夜时，朋友前来相接——那是我最真切的幸福感。</p>
+    <p class="cline">无需言语，仅仅在场，已足以使我安定。</p>
+    <p class="cline">悬疑叙事、自然风光、驾驶与骑行，是我对自由的稳定体验。</p>
+    <p class="cline">但我更根本的期待，始终是平稳。</p>
+    <p class="cline">愿本学年的学业、实验与项目，都能顺利推进。</p>
+    <p class="cline last">我走过的，我都认。<br>未曾走过的，我也不美化。<br>我想稳稳地，继续往前。</p>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>参考文献</h2>
+  <ol class="refs">
+    <li>Ma, Q., Sahakian, B. J., Zhang, B., Li, Z., Yu, J., Li, F., Feng, J., &amp; Cheng, W. (2025). Neural correlates of device-based sleep characteristics in adolescents. <i>Cell Reports</i>, 44(5), 115565.</li>
+    <li>Chen, K., Li, Q., Zhu, Z., et al., Ma, Q., &amp; Zhang, R. (2025). Risk and protective factors for the evolution of subthreshold depression during early adolescence. <i>Journal of Adolescent Health</i>. Advance online publication.</li>
+    <li>Arnett, J. J. (2000). Emerging adulthood: A theory of development from the late teens through the twenties. <i>American Psychologist</i>, 55(5), 469–480.</li>
+  </ol>
+</section>
+
+</div>
+<button id="toTop">回到顶部</button>
+
+<script>
+(function(){
+  document.querySelectorAll('section').forEach(function(s){if(s.id!=='hero')s.classList.add('reveal');});
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.06});
+    document.querySelectorAll('.reveal').forEach(function(s){ro.observe(s);});
+    var navs=[].slice.call(document.querySelectorAll('.navlinks a'));
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navs.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){so.observe(s);});
+  }else{document.querySelectorAll('.reveal').forEach(function(s){s.classList.add('in');});}
+
+  var prog=document.getElementById('progress'),toTop=document.getElementById('toTop');
+  function updateScrollUI(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    toTop.classList.toggle('show',window.scrollY>600);
+  }
+  window.addEventListener('scroll',updateScrollUI,{passive:true});
+  window.addEventListener('resize',updateScrollUI);
+  updateScrollUI();
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var cards=[].slice.call(document.querySelectorAll('.storycard'));
+  var current=0;
+  function activate(i,scroll){
+    if(i<0||i>=steps.length)return;
+    current=i;
+    steps.forEach(function(b,k){b.classList.toggle('active',k===i);b.setAttribute('aria-selected',k===i?'true':'false');});
+    panels.forEach(function(p,k){p.classList.toggle('active',k===i);});
+    if(scroll&&cards[i])cards[i].scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  steps.forEach(function(b){b.addEventListener('click',function(){activate(Number(b.dataset.i));});});
+  document.addEventListener('keydown',function(e){
+    if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+      if(e.key==='ArrowRight')activate(current+1);
+      if(e.key==='ArrowLeft')activate(current-1);
+    }
+  });
+  document.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',function(){activate(Number(b.dataset.next));});});
+  document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){activate(Number(b.dataset.goto));document.getElementById('nodes').scrollIntoView({behavior:'smooth',block:'start'});});});
+  cards.forEach(function(c){c.addEventListener('click',function(){activate(Number(c.dataset.step));document.getElementById('nodes').scrollIntoView({behavior:'smooth',block:'start'});});});
+
+  var clines=[].slice.call(document.querySelectorAll('.cline'));
+  if('IntersectionObserver' in window){
+    var co=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        clines.forEach(function(p,k){setTimeout(function(){p.classList.add('show');},k*520);});
+        co.unobserve(e.target);
+      });
+    },{threshold:.25});
+    co.observe(document.getElementById('closingCard'));
+  }else{clines.forEach(function(p){p.classList.add('show');});}
+
+  if(typeof Chart==='undefined'){
+    document.getElementById('chartFallback').hidden=false;
+    document.getElementById('trajChart').hidden=true;
+    document.querySelector('.console').style.display='none';
+    return;
+  }
+
+  var labels=['0岁','6岁','12岁','15岁','18岁','19岁','20岁','现在'];
+  var real=[50,54,52,49,62,78,64,58];
+  var ideal=[60,64,66,68,74,84,84,86];
+  var risk=[35,30,45,42,40,28,66,62];
+  var factors=[
+    {name:'稳定的照料',g:[8,7,6,4,2,0,0,0]},
+    {name:'朋友接住',g:[2,3,5,7,7,8,10,12]},
+    {name:'能力被看见',g:[0,0,0,0,5,16,11,9]},
+    {name:'自己拍板',g:[0,0,0,3,8,7,7,8]},
+    {name:'心理学的语言',g:[0,0,0,0,2,4,6,10]},
+    {name:'规律作息',g:[2,2,3,4,4,5,6,7]}
+  ];
+  var storyDefaults=[[0,1],[0,1,3],[0,1,2,3],[0,1,2,3],[0,1,2,3,4]];
+  var on=factors.map(function(){return false;});
+  var follow=true;
+  var activeMark=0;
+  var markers=[{index:2,label:'童年底色'},{index:5,label:'第一桶金'},{index:7,label:'大二 · 现在'}];
+
+  var markerPlugin={id:'eventMarkers',afterDatasetsDraw:function(chart){
+    var ctx=chart.ctx,area=chart.chartArea;
+    markers.forEach(function(m,k){
+      var x=chart.scales.x.getPixelForValue(m.index);
+      ctx.save();ctx.setLineDash([4,4]);
+      ctx.strokeStyle=(k===activeMark?'#D4482B':'#C9CFD8');
+      ctx.lineWidth=(k===activeMark?1.6:1);
+      ctx.beginPath();ctx.moveTo(x,area.top);ctx.lineTo(x,area.bottom);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle=(k===activeMark?'#D4482B':'#8B94A0');
+      ctx.font='600 11px -apple-system, sans-serif';
+      ctx.textAlign=(k===2?'right':'center');
+      ctx.fillText(m.label,x+(k===2?-4:0),area.top+11+(k%2)*15);
+      ctx.restore();
+    });
+  }};
+
+  var blended=real.slice();
+  var chart=new Chart(document.getElementById('trajChart').getContext('2d'),{
+    type:'line',plugins:[markerPlugin],
+    data:{labels:labels,datasets:[
+      {label:'真实轨迹',data:real,borderColor:'#B7C4D3',backgroundColor:'transparent',borderWidth:1.6,borderDash:[5,5],tension:.35,pointRadius:0},
+      {label:'理想轨迹',data:ideal,borderColor:'#E8C79A',backgroundColor:'transparent',borderWidth:1.6,borderDash:[5,5],tension:.35,pointRadius:0},
+      {label:'当前轨迹',data:blended,borderColor:'#11735E',backgroundColor:'rgba(17,115,94,.09)',borderWidth:2.8,tension:.35,fill:true,pointRadius:3,pointBackgroundColor:'#11735E',pointHoverRadius:5},
+      {label:'风险负荷',data:risk,borderColor:'#D4482B',backgroundColor:'transparent',borderWidth:2,tension:.35,pointRadius:3,pointBackgroundColor:'#D4482B'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:30}},
+      interaction:{mode:'index',intersect:false},
+      onClick:function(e,els){if(!els.length)return;var m={2:0,4:1,5:2,6:3,7:4};if(m[els[0].index]!=null)activate(m[els[0].index],true);},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.dataset.label+'：'+Math.round(c.parsed.y);}}}},
+      scales:{y:{min:0,max:100,title:{display:true,text:'相对水平（示意）',color:'#8B94A0',font:{size:10}},grid:{color:'#E7EBF0'},ticks:{color:'#8B94A0',font:{size:10}}},
+        x:{grid:{display:false},ticks:{color:'#8B94A0',font:{size:10}}}}
+    }
+  });
+
+  var box=document.getElementById('factors');
+  factors.forEach(function(f,i){
+    var lab=document.createElement('label');lab.className='factor';
+    lab.innerHTML='<span>'+f.name+'</span><input type="checkbox"><span class="sw"></span>';
+    var input=lab.querySelector('input');
+    input.addEventListener('change',function(){
+      on[i]=input.checked;follow=false;
+      var btn=document.getElementById('btnFollow');btn.classList.remove('on');btn.textContent='跟随故事';
+      render();
+    });
+    box.appendChild(lab);
+  });
+  var factorEls=[].slice.call(box.children);
+  var cLevel=document.getElementById('cLevel'),cCount=document.getElementById('cCount'),
+      cBest=document.getElementById('cBest'),cHint=document.getElementById('cHint'),
+      storyLabel=document.getElementById('storyLabel');
+  var stepsTitles=['真实轨迹','童年：安静的底色','专业分流：自己拍板','大一：被证明有用','去年：实验卡住','现在：自由与稳定'];
+
+  function render(){
+    var data=real.map(function(v,i){
+      var add=0;factors.forEach(function(f,k){if(on[k])add+=f.g[i];});
+      return Math.min(ideal[i],Math.round(v+add));
+    });
+    chart.data.datasets[2].data=data;chart.update('none');
+    var n=on.filter(Boolean).length;
+    cLevel.textContent=data[7];
+    cCount.textContent=n+' / 6';
+    var totals=factors.map(function(f,k){return on[k]?f.g.reduce(function(a,b){return a+b;},0):0;});
+    var best=totals.indexOf(Math.max.apply(null,totals));
+    cBest.textContent=(best>=0&&totals[best]>0)?factors[best].name:'—';
+    cHint.textContent=n===0?'关掉全部开关，就是我实际走过的轨迹。':
+      (n===6?'六个都在，曲线已经贴上理想轨迹。':'再看看：少哪一个，差距会变大？');
+    factorEls.forEach(function(el,k){el.classList.toggle('on',on[k]);el.querySelector('input').checked=on[k];});
+  }
+  function setFactors(list,f){
+    on=factors.map(function(_,i){return list.indexOf(i)>=0;});
+    if(f!==false)follow=true;
+    var btn=document.getElementById('btnFollow');btn.classList.toggle('on',follow);btn.textContent=follow?'跟随故事':'手动模式';
+    render();
+  }
+  document.getElementById('btnFollow').addEventListener('click',function(){
+    follow=!follow;
+    this.classList.toggle('on',follow);
+    this.textContent=follow?'跟随故事':'手动模式';
+    if(follow)setFactors(storyDefaults[current],true);
+  });
+  document.getElementById('btnReset').addEventListener('click',function(){setFactors([],false);storyLabel.textContent='当前：真实轨迹';});
+  var riskBtn=document.getElementById('btnRisk');
+  riskBtn.addEventListener('click',function(){var m=chart.getDatasetMeta(3);m.hidden=!m.hidden;riskBtn.classList.toggle('on',!m.hidden);chart.update();});
+  var refBtn=document.getElementById('btnRef');
+  refBtn.addEventListener('click',function(){var h=!chart.getDatasetMeta(0).hidden;chart.getDatasetMeta(0).hidden=h;chart.getDatasetMeta(1).hidden=h;refBtn.classList.toggle('on',!h);chart.update();});
+  setFactors(storyDefaults[0],true);
+
+  if('IntersectionObserver' in window){
+    var scro=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var i=Number(e.target.dataset.step);
+        cards.forEach(function(c){c.classList.toggle('active',c===e.target);});
+        if(follow)setFactors(storyDefaults[i],true);
+        activeMark=[0,0,1,2,2][i];
+        storyLabel.textContent='当前：'+stepsTitles[i+1];
+        chart.update('none');
+      });
+    },{rootMargin:'-38% 0px -42% 0px'});
+    cards.forEach(function(c){scro.observe(c);});
+  }
+})();
+</script>
+</body>
+</html>
